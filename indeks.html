@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CekSehat - Platform Kesehatan Digital</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f1f6f9;
+}
+
+/* NAVBAR */
+header {
+    background: #00b894;
+    padding: 15px;
+    color: white;
+    text-align: center;
+}
+
+nav {
+    background: #019875;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 50px;
+    background: linear-gradient(to right, #00b894, #55efc4);
+    color: white;
+}
+
+/* CONTAINER */
+.container {
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* INPUT */
+input, select {
+    padding: 10px;
+    margin: 5px;
+    width: 48%;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* BUTTON */
+button {
+    padding: 10px;
+    background: #00b894;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #019875;
+}
+
+/* RESULT */
+.result {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #00b894;
+    color: white;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>CekSehat</h1>
+    <p>Cek Kondisi Tubuhmu Secara Digital</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#bmi">BMI</a>
+    <a href="#kalori">Kalori</a>
+    <a href="#artikel">Artikel</a>
+</nav>
+
+<section class="hero">
+    <h2>Mulai Hidup Sehat Hari Ini</h2>
+    <p>Cek kesehatanmu dengan tools sederhana</p>
+</section>
+
+<div class="container">
+
+    <!-- BMI -->
+    <div id="bmi" class="card">
+        <h2>⚖️ Kalkulator BMI</h2>
+        <input type="number" id="berat" placeholder="Berat (kg)">
+        <input type="number" id="tinggi" placeholder="Tinggi (cm)">
+        <br>
+        <button onclick="hitungBMI()">Hitung BMI</button>
+        <p class="result" id="hasilBMI"></p>
+    </div>
+
+    <!-- KALORI -->
+    <div id="kalori" class="card">
+        <h2>🔥 Kebutuhan Kalori Harian</h2>
+        <input type="number" id="usia" placeholder="Usia">
+        <select id="gender">
+            <option value="pria">Pria</option>
+            <option value="wanita">Wanita</option>
+        </select>
+        <input type="number" id="bb" placeholder="Berat (kg)">
+        <input type="number" id="tb" placeholder="Tinggi (cm)">
+        <br>
+        <button onclick="hitungKalori()">Hitung Kalori</button>
+        <p class="result" id="hasilKalori"></p>
+    </div>
+
+    <!-- ARTIKEL -->
+    <div id="artikel" class="card">
+        <h2>📰 Artikel Kesehatan</h2>
+        <p>Menjaga pola makan dan rutin olahraga dapat meningkatkan kualitas hidup.</p>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 CekSehat</p>
+</footer>
+
+<script>
+function hitungBMI() {
+    let berat = document.getElementById("berat").value;
+    let tinggi = document.getElementById("tinggi").value / 100;
+
+    let bmi = berat / (tinggi * tinggi);
+    let kategori = "";
+
+    if (bmi < 18.5) kategori = "Kurus";
+    else if (bmi < 25) kategori = "Normal";
+    else if (bmi < 30) kategori = "Gemuk";
+    else kategori = "Obesitas";
+
+    document.getElementById("hasilBMI").innerText =
+        "BMI: " + bmi.toFixed(2) + " (" + kategori + ")";
+}
+
+function hitungKalori() {
+    let usia = document.getElementById("usia").value;
+    let bb = document.getElementById("bb").value;
+    let tb = document.getElementById("tb").value;
+    let gender = document.getElementById("gender").value;
+
+    let kalori;
+
+    if (gender === "pria") {
+        kalori = 88.36 + (13.4 * bb) + (4.8 * tb) - (5.7 * usia);
+    } else {
+        kalori = 447.6 + (9.2 * bb) + (3.1 * tb) - (4.3 * usia);
+    }
+
+    document.getElementById("hasilKalori").innerText =
+        "Kebutuhan kalori: " + Math.round(kalori) + " kkal/hari";
+}
+</script>
+
+</body>
+</html>
